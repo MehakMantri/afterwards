@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: "**/rulebook*.ts"
+fileMatchPattern: "**/rulebook{,.test}.ts"
 ---
 
 # Editing a rulebook
