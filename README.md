@@ -74,7 +74,65 @@ npm run build      # both apps into apps/afterwards/dist; Turning 18 is served a
 
 ## How it was built
 
-The first version of Afterwards and the engine was written on 14 and 15 November 2026 with an AI coding assistant other than Kiro. Kiro steering files are in `.kiro/steering/`.
+Afterwards was built with Kiro in November 2026. The steering files, specs, hooks, agent and skill in `.kiro/` were all written and reviewed in Kiro alongside the code.
+
+## Built with Kiro
+
+The `.kiro/` directory holds the full record of how Kiro was used on this project.
+
+### Steering — `.kiro/steering/`
+
+Four always-on files that every Kiro session loads:
+
+| File | What it does |
+|---|---|
+| [`steering/product.md`](.kiro/steering/product.md) | The rules that never bend: rulebook decides, every rule cites a source, no AI at runtime, nothing leaves the browser |
+| [`steering/structure.md`](.kiro/steering/structure.md) | Where code lives: what belongs in `engine/` vs an app, what a rulebook module must export |
+| [`steering/tech.md`](.kiro/steering/tech.md) | Stack (npm workspaces, Vite, React, TypeScript, pdf-lib, Vitest), commands, no-new-dependency rule |
+| [`steering/rulebook.md`](.kiro/steering/rulebook.md) | Active only on `rulebook.ts` and `rulebook.test.ts` files: source-citation requirements, threshold format, coverage rule |
+
+### Specs — `.kiro/specs/`
+
+Specs written after the first implementation, to record requirements and correctness properties, and to serve as the target for future work:
+
+| Spec | What it covers |
+|---|---|
+| [`specs/engine-app-shell.md`](.kiro/specs/engine-app-shell.md) | All shared engine components: Shell, RuleCard, Rulebook, Downloads, Checklist, Tracker, Countdown, form inputs, useStored, the banned-words test |
+| [`specs/rulebook-page.md`](.kiro/specs/rulebook-page.md) | The open rulebook page: one card per rule, every condition worded, no card without a source link |
+| [`specs/late-bank-letter.md`](.kiro/specs/late-bank-letter.md) | Deadline countdown and the late-bank letter: 15-day clock, interest calculation, all figures from the rulebook |
+| [`specs/one-packet.md`](.kiro/specs/one-packet.md) | The merged download: letter + forms + checklist in one file, page count equals sum of parts |
+| [`specs/second-app-turning-18.md`](.kiro/specs/second-app-turning-18.md) | The Turning 18 app: mutual fund forms, bank letter, demat checklist, age check, all property tests |
+| [`specs/bugfix-non-latin-warning.md`](.kiro/specs/bugfix-non-latin-warning.md) | Non-Latin script warning: field-level and download-level, no silent data loss, no new font |
+| [`specs/unbranded-forms.md`](.kiro/specs/unbranded-forms.md) | **Not yet implemented.** Replace the branded RBI PDF with the RBI's own five files, one per annex, with remapped coordinates and a bounds test |
+
+### Hooks — `.kiro/hooks/`
+
+Four hooks that fire automatically during agent work:
+
+| Hook | Trigger | Action |
+|---|---|---|
+| [`hooks/test-after-task.json`](.kiro/hooks/test-after-task.json) | Any spec task completes | `npm test` |
+| [`hooks/test-on-rulebook-change.json`](.kiro/hooks/test-on-rulebook-change.json) | Agent saves any `rulebook*.ts` | `npm test` |
+| [`hooks/auditor-reminder.json`](.kiro/hooks/auditor-reminder.json) | Agent saves any `rulebook*.ts` | Reminds the agent to run the rulebook-auditor before committing |
+| [`hooks/samples-on-forms-change.json`](.kiro/hooks/samples-on-forms-change.json) | Agent saves any `forms.ts` | `npm run samples` so form coordinates can be checked by eye |
+
+### Agent — `.kiro/agents/`
+
+| Agent | What it does |
+|---|---|
+| [`agents/rulebook-auditor.md`](.kiro/agents/rulebook-auditor.md) | Audits any `rulebook.ts`: refuses a rule without a source URL, paragraph, and date; checks rule coverage (every answer combination reaches exactly one rule); verifies thresholds are integers; fetches source URLs and checks that the paragraph says what the rule claims |
+
+### Skill — `.kiro/skills/`
+
+| Skill | What it records |
+|---|---|
+| [`skills/map-official-form/SKILL.md`](.kiro/skills/map-official-form/SKILL.md) | How to map a flat official PDF to a `FormDef`: finding coordinates, width and shrink-to-fit, boxed character fields, what to leave blank, generating and checking samples, and the mistakes made the first time |
+
+### MCP — `.kiro/settings/`
+
+| File | What it does |
+|---|---|
+| [`settings/mcp.json`](.kiro/settings/mcp.json) | Enables the `mcp-server-fetch` tool, used by the rulebook-auditor to fetch source URLs and verify paragraph text against rule explanations |
 
 ## Not legal or financial advice
 
