@@ -1,0 +1,12 @@
+{
+  "name": "Run tests after each spec task",
+  "description": "After any spec task finishes, run npm test.",
+  "trigger": {
+    "type": "task_complete"
+  },
+  "action": {
+    "type": "command",
+    "command": "npm test",
+    "cwd": "${workspaceFolder}"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Run tests when rulebook file changes",
+  "description": "After the agent saves any file whose path contains 'rulebook' and ends in .ts, run npm test.",
+  "trigger": {
+    "type": "file_save",
+    "filePattern": ".*rulebook.*\\.ts$"
+  },
+  "action": {
+    "type": "command",
+    "command": "npm test",
+    "cwd": "${workspaceFolder}"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Run samples when forms.ts changes",
+  "description": "After the agent saves any file whose path ends in forms.ts, run npm run samples so the PDFs can be checked by eye.",
+  "trigger": {
+    "type": "file_save",
+    "filePattern": ".*forms\\.ts$"
+  },
+  "action": {
+    "type": "command",
+    "command": "npm run samples",
+    "cwd": "${workspaceFolder}"
+  }
+}
