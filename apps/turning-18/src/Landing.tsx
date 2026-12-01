@@ -81,14 +81,17 @@ export function Landing({ onStart, onExample, onRulebook }: Props) {
         <h2 style={{ marginTop: 14 }}>Three short steps, in plain words.</h2>
         <div className="steps">
           <div className="step">
+            <div className="step-num">1</div>
             <h3>List what was opened for you</h3>
             <p>Each fund house, bank account or demat account. You see what each one needs as you answer.</p>
           </div>
           <div className="step">
+            <div className="step-num">2</div>
             <h3>Enter your details once</h3>
             <p>Name, PAN, address and your own bank account go in a single time.</p>
           </div>
           <div className="step">
+            <div className="step-num">3</div>
             <h3>Print, sign, send, track</h3>
             <p>Download the official form already filled, a cover letter and a checklist, as one file if you like.</p>
           </div>

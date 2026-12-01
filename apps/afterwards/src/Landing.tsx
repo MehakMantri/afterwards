@@ -26,34 +26,23 @@ export function Landing({ onStart, onExample, onRulebook }: Props) {
           <p className="fine">No sign-up. No fee. Nothing you type leaves this device.</p>
         </div>
 
-        <div className="sheets" aria-hidden="true">
-          <div className="sheet">
-            <small>Annex VII</small>
-            <b>Bond of Indemnity</b>
-            <div className="row">In consideration of <i /></div>
-            <div className="row">the sum of Rupees <i /></div>
-            <div className="row"><i /></div>
-            <div className="row"><i /></div>
+        <div className="form-preview" aria-hidden="true">
+          <div className="form-preview-head">
+            <span>Annex V — Application for Settlement of Claim</span>
+            <span className="ready">Ready to download</span>
           </div>
-          <div className="sheet">
-            <small>Annex VI</small>
-            <b>Claim by legal heirs</b>
-            <div className="row">I / We <i /></div>
-            <div className="row">Religion <i /></div>
-            <div className="row"><i /></div>
-            <div className="row"><i /></div>
-          </div>
-          <div className="sheet">
-            <small>Annex V</small>
-            <b>Application for Settlement of Claim</b>
-            <div className="row">Bank <i>State Bank of India</i></div>
-            <div className="row">Name of deceased <i>Ramesh Kumar Iyer</i></div>
-            <div className="row">I / We <i>Lakshmi Iyer</i></div>
-            <div className="row">Date and place of death <i>18/09/2026, Pune</i></div>
-            <div className="row">Account No. <i>30211234567</i></div>
-            <div className="row">Amount <i>2,84,500</i></div>
-            <span className="stamp">FILLED</span>
-          </div>
+          <table>
+            <tbody>
+              <tr><td className="flabel">Bank</td><td className="fvalue">State Bank of India</td></tr>
+              <tr><td className="flabel">Branch</td><td className="fvalue">Deccan Gymkhana, Pune</td></tr>
+              <tr><td className="flabel">Name of deceased</td><td className="fvalue">Ramesh Kumar Iyer</td></tr>
+              <tr><td className="flabel">Date of death</td><td className="fvalue">18/09/2026, Pune</td></tr>
+              <tr><td className="flabel">Claimant</td><td className="fvalue">Lakshmi Iyer (Wife)</td></tr>
+              <tr><td className="flabel">Account No.</td><td className="fvalue">30211234567</td></tr>
+              <tr><td className="flabel">Amount</td><td className="fvalue">₹2,84,500</td></tr>
+            </tbody>
+          </table>
+          <div className="form-preview-foot">Filled from your answers · nothing sent anywhere</div>
         </div>
       </section>
 
@@ -83,14 +72,17 @@ export function Landing({ onStart, onExample, onRulebook }: Props) {
         <h2 style={{ marginTop: 14 }}>Three short steps, in plain words.</h2>
         <div className="steps">
           <div className="step">
+            <div className="step-num">1</div>
             <h3>Tell us about the accounts</h3>
             <p>Which bank, roughly how much, and whether there was a nominee. You see the route for each bank as you answer.</p>
           </div>
           <div className="step">
+            <div className="step-num">2</div>
             <h3>Enter the details once</h3>
             <p>Names, dates and account numbers go in a single time. You never copy the same address onto five forms.</p>
           </div>
           <div className="step">
+            <div className="step-num">3</div>
             <h3>Print, sign, submit, track</h3>
             <p>Download the official forms already filled, with a cover letter and a checklist. Then track each claim against the 15-day clock.</p>
           </div>
