@@ -4,7 +4,7 @@
     {
       "name": "Run tests after each spec task",
       "description": "After any spec task finishes, run npm test to confirm the code still works.",
-      "trigger": "PostTaskExecution",
+      "trigger": "PostTaskExec",
       "action": {
         "type": "command",
         "command": "npm test"
