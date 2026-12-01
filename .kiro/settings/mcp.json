@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "fetch": {
-      "command": "F:\\tools\\uv\\uv.exe",
-      "args": ["tool", "run", "mcp-server-fetch"],
-      "enabled": true
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "disabled": false
     }
   }
 }
