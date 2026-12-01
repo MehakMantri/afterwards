@@ -199,5 +199,5 @@ export const FORM_NOTES: Record<string, string> = {
   VI: 'Signed by every heir who is claiming.',
   VII: 'Signed by the claiming heirs, on stamp paper.',
   VIII: 'Signed by the heirs who are not claiming, on stamp paper.',
-  IX: 'Signed by someone who knows the family and is not an heir.',
+  IX: 'Signed by someone who knows the family, takes no part in the claim and is acceptable to the bank.',
 }

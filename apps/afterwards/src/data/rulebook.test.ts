@@ -26,7 +26,7 @@ test('a dispute always needs a court paper and never gets a form', () => {
   fc.assert(
     fc.property(claimArb, (a) => {
       const r = route(make({ ...a, dispute: 'yes' }))
-      expect(r.id).toBe('dispute')
+      expect(r.id).toBe(`dispute-${a.kind}`)
       expect(r.forms).toEqual([])
     }),
   )

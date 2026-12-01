@@ -6,7 +6,7 @@ description: >
   Use this agent when you want to validate a rulebook before committing changes, or to check
   whether a newly written rule meets the project's evidentiary standards.
   Invoke it by pointing it at a specific rulebook path, e.g. "audit apps/afterwards/src/data/rulebook.ts".
-tools: ["read", "web"]
+tools: ["read", "web", "shell"]
 includeMcpJson: true
 ---
 
@@ -56,6 +56,10 @@ asserts a right, obligation, or prohibition that the cited paragraph does not co
 You cannot read the actual regulation text from the file, so fetch the source URL and read the
 cited paragraph(s) to verify the claim. If a paragraph cannot be located in the fetched
 document, flag it as unverifiable rather than passing it.
+
+The RBI pages are fetched as one long line. To find a paragraph, use the shell to search the
+saved fetch output for the paragraph number (e.g. `"284."`) and read the text around it.
+Never verify one document's paragraphs against a different document.
 
 ### 4  Rule coverage — every condition combination reaches exactly one rule
 Enumerate the condition keys and their possible values from the `when` fields across all rules
@@ -125,7 +129,7 @@ PASS / FAIL — <one-line verdict>
 - **Do not suggest edits.** Your output is a read-only audit report. Tell the user what is
   wrong; it is their job to fix it.
 - **Do not write files.** Under no circumstances create, modify, or delete any file.
-- **Do not run shell commands.**
+- **Use the shell only to search saved fetch output.** Run no other shell commands.
 - If a source URL times out or is temporarily unreachable, mark it ⚠ and note that the check
   is inconclusive rather than marking it as a failure, but flag it for re-verification.
 - If the user asks you to approve a rule that fails one of the checks above, refuse and explain

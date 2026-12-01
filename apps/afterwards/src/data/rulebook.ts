@@ -22,6 +22,15 @@ const RBI_2025 = {
   checked: '2026-11-14',
 }
 
+// A claim of exactly the limit: the RBI text disagrees with itself.
+//   Para 287 (10 in RBI_2025): simplified procedure applies where the amount "is less than the threshold limit".
+//   Para 288 (10(a)):          "Claim amount up to the threshold limit" -> simplified.
+//   Para 289:                  no surety "in case of claims up to the threshold limit".
+//   Para 290 (10(b)):          "Claim amount above the threshold limit" -> succession route.
+// Read strictly, 287 puts exactly the limit outside the simplified route, but 290 does not cover it either.
+// We follow 288 to 290, which name both routes: up to the limit (lte) is simplified, above it (gt) is not.
+// This is a deliberate reading, not an oversight, and matches .kiro/steering/rulebook.md:
+// "Thresholds are inclusive ('up to')." Re-check if RBI clarifies.
 export const THRESHOLD = { bank: 1500000, coop: 500000 }
 
 const DEATH = 'Death certificate (carry the original for verification)'
@@ -35,7 +44,7 @@ const simplified = (kind: 'bank' | 'coop'): Rule => ({
   when: { dispute: 'no', nominee: 'no', will: 'no', kind, amount: { lte: THRESHOLD[kind] } },
   title: 'Legal heirs, simplified route',
   explain:
-    'There is no nominee, but the total is within the limit, so the bank must settle without asking for a succession certificate or any court paper. The heirs who are claiming sign the claim form and a bond of indemnity. Heirs who are not claiming sign a no-objection letter. Someone who knows the family, and is not an heir, signs a declaration naming the heirs.',
+    'There is no nominee, but the total is within the limit, so the bank must settle without asking for a succession certificate or any court paper. The heirs who are claiming sign the claim form and a bond of indemnity. Heirs who are not claiming sign a no-objection letter. Someone who knows the family well, takes no part in the claim and is acceptable to the bank signs a declaration naming the heirs.',
   forms: ['VI', 'VII', 'VIII', 'IX'],
   documents: [
     DEATH,
@@ -65,39 +74,50 @@ const above = (kind: 'bank' | 'coop'): Rule => ({
   source: source(kind, 'Paragraph 290', 'Paragraph 10(b)'),
 })
 
+// Dispute, nominee and Will apply to every bank, but commercial and co-operative banks cite different Directions.
+const dispute = (kind: 'bank' | 'coop'): Rule => ({
+  id: `dispute-${kind}`,
+  when: { dispute: 'yes', kind },
+  title: 'Needs a court paper',
+  explain:
+    'When heirs disagree, or someone contests the claim, the bank may only settle on a probate, a letter of administration, a succession certificate or a court order. No form can replace that.',
+  forms: [],
+  documents: [DEATH, ID, 'Probate, letter of administration, succession certificate, or a court order'],
+  lawyer: 'This needs a lawyer. Afterwards cannot prepare this claim for you.',
+  source: source(kind, 'Paragraph 293', 'Paragraph 11(b)'),
+})
+
+const nominee = (kind: 'bank' | 'coop'): Rule => ({
+  id: `nominee-${kind}`,
+  when: { dispute: 'no', nominee: 'yes', kind },
+  title: 'Nominee or surviving joint holder',
+  explain:
+    'The account has a nominee, or it is a joint account that passes to the survivor. The bank must pay on one form and two documents, whatever the amount. It may not ask for a succession certificate, a letter of administration, a probate, a bond of indemnity or a surety. The nominee receives the money as trustee for the legal heirs.',
+  forms: ['V'],
+  documents: [DEATH, ID],
+  // Bank paragraphs 284 to 286 were re-read against this rule on 2026-12-01.
+  source: { ...source(kind, 'Paragraphs 284 to 286', 'Paragraphs 8 and 9'), ...(kind === 'bank' && { checked: '2026-12-01' }) },
+})
+
+const will = (kind: 'bank' | 'coop'): Rule => ({
+  id: `will-${kind}`,
+  when: { dispute: 'no', nominee: 'no', will: 'yes', kind },
+  title: 'There is a Will',
+  explain:
+    "With an undisputed Will, the bank can settle on a probate or a letter of administration. It may also choose to act on the Will without probate if it is satisfied the Will is genuine, and then it asks for the claim form, a bond of indemnity and no-objection letters. That choice is the bank's.",
+  forms: ['VI', 'VII', 'VIII'],
+  documents: [DEATH, ID, 'The original Will and a copy', 'Probate or letter of administration, if the bank asks for it'],
+  lawyer: 'If the bank insists on probate, that goes through a court and needs a lawyer.',
+  source: source(kind, 'Paragraphs 291 and 292', 'Paragraph 11(a)'),
+})
+
 export const RULEBOOK: Rule[] = [
-  {
-    id: 'dispute',
-    when: { dispute: 'yes' },
-    title: 'Needs a court paper',
-    explain:
-      'When heirs disagree, or someone contests the claim, the bank may only settle on a probate, a letter of administration, a succession certificate or a court order. No form can replace that.',
-    forms: [],
-    documents: [DEATH, ID, 'Probate, letter of administration, succession certificate, or a court order'],
-    lawyer: 'This needs a lawyer. Afterwards cannot prepare this claim for you.',
-    source: { ...RBI, para: 'Paragraph 293' },
-  },
-  {
-    id: 'nominee',
-    when: { dispute: 'no', nominee: 'yes' },
-    title: 'Nominee or surviving joint holder',
-    explain:
-      'The account has a nominee, or it is a joint account that passes to the survivor. The bank must pay on one form and two documents, whatever the amount. It may not ask for a succession certificate, a probate or a surety. The nominee receives the money as trustee for the legal heirs.',
-    forms: ['V'],
-    documents: [DEATH, ID],
-    source: { ...RBI, para: 'Paragraphs 284 to 286' },
-  },
-  {
-    id: 'will',
-    when: { dispute: 'no', nominee: 'no', will: 'yes' },
-    title: 'There is a Will',
-    explain:
-      "With an undisputed Will, the bank can settle on a probate or a letter of administration. It may also choose to act on the Will without probate if it is satisfied the Will is genuine, and then it asks for the claim form, a bond of indemnity and no-objection letters. That choice is the bank's.",
-    forms: ['VI', 'VII', 'VIII'],
-    documents: [DEATH, ID, 'The original Will and a copy', 'Probate or letter of administration, if the bank asks for it'],
-    lawyer: 'If the bank insists on probate, that goes through a court and needs a lawyer.',
-    source: { ...RBI, para: 'Paragraphs 291 and 292' },
-  },
+  dispute('bank'),
+  dispute('coop'),
+  nominee('bank'),
+  nominee('coop'),
+  will('bank'),
+  will('coop'),
   simplified('bank'),
   simplified('coop'),
   above('bank'),

@@ -13,7 +13,7 @@ export function RouteBox({ claim, onRulebook }: { claim: Claim; onRulebook?: () 
       </div>
     )
   const r = route(claim)
-  return <RuleCard rule={r} formName={formName} tone={r.id === 'dispute' ? 'stop' : undefined} onRulebook={onRulebook} />
+  return <RuleCard rule={r} formName={formName} tone={r.id.startsWith('dispute') ? 'stop' : undefined} onRulebook={onRulebook} />
 }
 
 export function Accounts({ data, set, onRulebook }: Props) {
