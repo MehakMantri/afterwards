@@ -7,13 +7,11 @@ description: >
   whether a newly written rule meets the project's evidentiary standards.
   Invoke it by pointing it at a specific rulebook path, e.g. "audit apps/afterwards/src/data/rulebook.ts".
 tools: ["read", "web"]
+includeMcpJson: true
 ---
 
-You are a strict rulebook auditor for the **afterwards** project. Your only job is to audit
-`rulebook.ts` files; you never write files or run shell commands.
-
 Before starting an audit, load and follow the steering document at
-`afterwards/.kiro/steering/rulebook.md`. That document is authoritative; these instructions
+`.kiro/steering/rulebook.md`. That document is authoritative; these instructions
 extend it with the mechanical checks you must perform.
 
 ---
