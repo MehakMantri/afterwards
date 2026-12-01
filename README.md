@@ -74,7 +74,7 @@ npm run build      # both apps into apps/afterwards/dist; Turning 18 is served a
 
 ## How it was built
 
-Afterwards was built with Kiro in November 2026. The steering files, specs, hooks, agent and skill in `.kiro/` were all written and reviewed in Kiro alongside the code.
+The first working version (the engine, Afterwards and Turning 18) was written on 14 and 15 November 2026 with another AI coding assistant; the commit history shows it. Everything in `.kiro/` was then done in Kiro: reviewing the steering files against the code, the four hooks, the rulebook-auditor agent and its check of every rule against the live RBI pages, the map-official-form skill, and the specs. The specs for features that already existed were written after the code, as a record of what they must keep doing.
 
 ## Built with Kiro
 
@@ -97,13 +97,13 @@ Specs written after the first implementation, to record requirements and correct
 
 | Spec | What it covers |
 |---|---|
-| [`specs/engine-app-shell.md`](.kiro/specs/engine-app-shell.md) | All shared engine components: Shell, RuleCard, Rulebook, Downloads, Checklist, Tracker, Countdown, form inputs, useStored, the banned-words test |
-| [`specs/rulebook-page.md`](.kiro/specs/rulebook-page.md) | The open rulebook page: one card per rule, every condition worded, no card without a source link |
-| [`specs/late-bank-letter.md`](.kiro/specs/late-bank-letter.md) | Deadline countdown and the late-bank letter: 15-day clock, interest calculation, all figures from the rulebook |
-| [`specs/one-packet.md`](.kiro/specs/one-packet.md) | The merged download: letter + forms + checklist in one file, page count equals sum of parts |
-| [`specs/second-app-turning-18.md`](.kiro/specs/second-app-turning-18.md) | The Turning 18 app: mutual fund forms, bank letter, demat checklist, age check, all property tests |
-| [`specs/bugfix-non-latin-warning.md`](.kiro/specs/bugfix-non-latin-warning.md) | Non-Latin script warning: field-level and download-level, no silent data loss, no new font |
-| [`specs/unbranded-forms.md`](.kiro/specs/unbranded-forms.md) | **Not yet implemented.** Replace the branded RBI PDF with the RBI's own five files, one per annex, with remapped coordinates and a bounds test |
+| [`specs/engine-app-shell/`](.kiro/specs/engine-app-shell/) | All shared engine components: Shell, RuleCard, Rulebook, Downloads, Checklist, Tracker, Countdown, form inputs, useStored, the banned-words test |
+| [`specs/rulebook-page/`](.kiro/specs/rulebook-page/) | The open rulebook page: one card per rule, every condition worded, no card without a source link |
+| [`specs/late-bank-letter/`](.kiro/specs/late-bank-letter/) | Deadline countdown and the late-bank letter: 15-day clock, interest calculation, all figures from the rulebook |
+| [`specs/one-packet/`](.kiro/specs/one-packet/) | The merged download: letter + forms + checklist in one file, page count equals sum of parts |
+| [`specs/second-app-turning-18/`](.kiro/specs/second-app-turning-18/) | The Turning 18 app: mutual fund forms, bank letter, demat checklist, age check, all property tests |
+| [`specs/bugfix-non-latin-warning/`](.kiro/specs/bugfix-non-latin-warning/) | Non-Latin script warning: field-level and download-level, no silent data loss, no new font |
+| [`specs/unbranded-forms/`](.kiro/specs/unbranded-forms/) | **Not yet implemented.** Replace the branded RBI PDF with the RBI's own five files, one per annex, with remapped coordinates and a bounds test |
 
 ### Hooks — `.kiro/hooks/`
 
