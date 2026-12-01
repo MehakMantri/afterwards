@@ -71,6 +71,7 @@ npm run build      # both apps into apps/afterwards/dist; Turning 18 is served a
 - Co-operative banks follow their own RBI Directions. Their limit is cited from the Directions as first issued in September 2025.
 - Forms are filled in English letters only. The app warns when a field uses another script.
 - No lawyer or chartered accountant has reviewed the output yet.
+- The live site counts page views with Vercel Web Analytics (cookieless, no personal data). Nothing you type into the app is sent; it stays in your browser.
 
 ## How it was built
 
