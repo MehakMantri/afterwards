@@ -1,12 +1,14 @@
 {
-  "name": "Run tests after each spec task",
-  "description": "After any spec task finishes, run npm test.",
-  "trigger": {
-    "type": "task_complete"
-  },
-  "action": {
-    "type": "command",
-    "command": "npm test",
-    "cwd": "${workspaceFolder}"
-  }
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests after each spec task",
+      "description": "After any spec task finishes, run npm test to confirm the code still works.",
+      "trigger": "PostTaskExecution",
+      "action": {
+        "type": "command",
+        "command": "npm test"
+      }
+    }
+  ]
 }

@@ -1,12 +1,15 @@
 {
-  "name": "Remind to audit rulebook before commit",
-  "description": "When the agent finishes a turn in which it changed a rulebook file, remind it to hand the change to the rulebook-auditor agent.",
-  "trigger": {
-    "type": "file_save",
-    "filePattern": ".*rulebook.*\\.ts$"
-  },
-  "action": {
-    "type": "agent",
-    "prompt": "You have just changed a rulebook file. Before this is committed, hand the changed file to the rulebook-auditor agent and confirm the audit passes."
-  }
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Remind to audit rulebook before committing",
+      "description": "After the agent changes a rulebook file, remind it to run the rulebook-auditor agent before the change is committed.",
+      "trigger": "PostFileSave",
+      "matcher": "rulebook(\\.test)?\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "You have just changed a rulebook file. Before this is committed, hand the changed file to the rulebook-auditor agent and confirm the audit passes."
+      }
+    }
+  ]
 }
