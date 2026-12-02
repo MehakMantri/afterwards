@@ -9,6 +9,8 @@ Both answer the same question: which official form does this institution have to
 
 Built for Kiroween 2026 (Skeleton Crew): one skeleton, two apps.
 
+Try it: [afterwards.vercel.app](https://afterwards.vercel.app) and [afterwards.vercel.app/turning-18](https://afterwards.vercel.app/turning-18/)
+
 ## What each app does
 
 | | Afterwards | Turning 18 |
